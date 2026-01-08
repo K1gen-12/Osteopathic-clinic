@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  /* Healing & Trust Palette */
+  --bg-base: #FCFAF7;
+  --bg-secondary: #F2EFE9;
+
+  --color-main: #4A7C59;
+  --color-main-hover: #3A6346;
+  --color-main-light: #E6F2EB;
+
+  --color-accent: #D48646;
+  --color-accent-text: #8C705F;
+
+  --text-primary: #333333;
+  --text-secondary: #666666;
+
+  --font-sans: "Zen Kaku Gothic New", "Yu Gothic", sans-serif;
+  --font-serif: "Shippori Mincho", "Yu Mincho", serif;
+}
+
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
+
+  --color-primary: var(--color-main);
+  --color-primary-hover: var(--color-main-hover);
+  --color-primary-light: var(--color-main-light);
+
+  --color-accent: var(--color-accent);
+  --color-accent-text: var(--color-accent-text);
+
+  --color-base: var(--bg-base);
+  --color-secondary: var(--bg-secondary);
+
+  --color-text-main: var(--text-primary);
+  --color-text-sub: var(--text-secondary);
+
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}

@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<designSystem version="2.0" name="Healing &amp; Trust Clinic Platform">
+  <meta>
+    <description>
+      「体へのやさしさ（Gentleness）」と「医療の信頼（Medical Trust）」を融合させた接骨院向けデザインシステム。
+      鋭利な角を排除した「Rounded Design」と、可読性を最優先したユニバーサルデザインにより、
+      痛みや不安を抱える患者にWeb上から癒やしを提供する。
+    </description>
+    <targetAudience>
+      Patients seeking fundamental improvement (Women, Post-natal, Elderly)
+    </targetAudience>
+    <baseUnit>8px</baseUnit>
+    <lastUpdated>2026-01-08</lastUpdated>
+  </meta>
+
+  <tokens>
+    <colors>
+      <palette name="Healing Green">
+        <color name="primary" value="#4A7C59" comment="深緑：安心感、治癒、自然な回復力"/>
+        <color name="primary-hover" value="#3A6346" comment="ホバー時の濃緑"/>
+        <color name="primary-light" value="#E6F2EB" comment="薄緑：背景アクセント、優しさ"/>
+      </palette>
+
+      <palette name="Warm Base">
+        <color name="background-base" value="#FCFAF7" comment="アイボリー：病院の冷たさを消す温かみのある白"/>
+        <color name="background-secondary" value="#F2EFE9" comment="グレージュ：セクション区切り、落ち着き"/>
+      </palette>
+
+      <palette name="Text">
+        <color name="text-primary" value="#333333" comment="墨色：可読性を重視したソフトブラック(#000は避ける)"/>
+        <color name="text-secondary" value="#666666" comment="ダークグレー：補足情報"/>
+        <color name="text-accent" value="#8C705F" comment="ブラウン：見出しのアクセント、上品さ"/>
+      </palette>
+
+      <palette name="Functional">
+        <color name="action-reserve" value="#D48646" comment="テラコッタオレンジ：予約ボタン（緊急性と温かみ）"/>
+        <color name="line-green" value="#06C755" comment="LINE公式アカウント色"/>
+        <color name="alert-red" value="#D9534F" comment="休診日や注意事項"/>
+      </palette>
+    </colors>
+
+    <shapes>
+      <radius name="sm" value="4px" comment="フォーム入力欄など"/>
+      <radius name="md" value="8px" comment="カード、画像トリミング"/>
+      <radius name="lg" value="16px" comment="強調したいコンテンツボックス"/>
+      <radius name="pill" value="999px" comment="ボタン、タグ"/>
+    </shapes>
+
+    <typography>
+      <fontFamilies>
+        <family name="sans-jp" value="'Zen Kaku Gothic New', 'Yu Gothic', sans-serif"/>
+        <family name="serif-jp" value="'Shippori Mincho', 'Yu Mincho', serif"/>
+        <family name="en-accent" value="'Lato', sans-serif"/>
+      </fontFamilies>
+
+      <sizes>
+        <size name="xs" value="13px" comment="注釈"/>
+        <size name="sm" value="15px" comment="SP本文"/>
+        <size name="base" value="16px" comment="PC本文（16px以下にはしない）"/>
+        <size name="lg" value="20px" comment="小見出し"/>
+        <size name="xl" value="28px" comment="中見出し"/>
+        <size name="2xl" value="40px" comment="セクションタイトル"/>
+      </sizes>
+
+      <lineHeights>
+        <height name="body" value="1.8" comment="高齢者にも読みやすい広めの行間"/>
+        <height name="heading" value="1.4" comment="見出し用"/>
+      </lineHeights>
+    </typography>
+
+    <spacing>
+      <space name="section-padding" value="100px" comment="ゆったりとした呼吸を感じさせる余白"/>
+      <space name="card-gap" value="32px" comment="カード間の余白"/>
+      <space name="content-margin" value="24px" comment="要素間のマージン"/>
+    </spacing>
+
+    <materials>
+      <shadow name="float" value="0 4px 20px rgba(74, 124, 89, 0.1)" comment="浮遊感のある優しい影"/>
+      <divider name="wave-top">
+        <description>セクション上部の波型区切り（SVG）</description>
+        <style>fill: #F2EFE9; height: 40px;</style>
+      </divider>
+    </materials>
+  </tokens>
+
+  <components>
+    <button type="primary-reserve">
+      <description>Web予約（最優先CV）</description>
+      <style>
+        <backgroundColor>#D48646</backgroundColor>
+        <color>#FFFFFF</color>
+        <padding>18px 40px</padding>
+        <borderRadius>999px</borderRadius>
+        <boxShadow>0 4px 12px rgba(212, 134, 70, 0.3)</boxShadow>
+        <fontWeight>bold</fontWeight>
+        <fontSize>18px</fontSize>
+        <transition>transform 0.2s ease, boxShadow 0.2s ease</transition>
+      </style>
+      <hover>
+        <transform>translateY(-2px)</transform>
+        <boxShadow>0 6px 16px rgba(212, 134, 70, 0.4)</boxShadow>
+      </hover>
+      <content>
+        <icon>calendar-check</icon>
+        <text>24時間 WEB予約</text>
+      </content>
+    </button>
+
+    <button type="line-contact">
+      <description>LINE相談・予約</description>
+      <style>
+        <backgroundColor>#06C755</backgroundColor>
+        <color>#FFFFFF</color>
+        <padding>16px 40px</padding>
+        <borderRadius>999px</borderRadius>
+      </style>
+      <content>
+        <text>LINEで相談・予約</text>
+      </content>
+    </button>
+
+    <card type="service-menu">
+      <description>悩み別メニューカード</description>
+      <style>
+        <backgroundColor>#FFFFFF</backgroundColor>
+        <border>1px solid #F2EFE9</border>
+        <borderRadius>8px</borderRadius>
+        <padding>32px</padding>
+        <boxShadow>0 2px 8px rgba(0,0,0,0.03)</boxShadow>
+        <transition>transform 0.3s ease</transition>
+      </style>
+      <hover>
+        <transform>translateY(-4px)</transform>
+        <borderColor>#4A7C59</borderColor> </hover>
+      <elements>
+        <titleColor>#4A7C59</titleColor>
+        <iconStyle>Illustration (Line art + Soft Fill)</iconStyle>
+      </elements>
+    </card>
+
+    <component name="FlowStep">
+      <layout>Horizontal Flex (Mobile: Vertical)</layout>
+      <itemStyle>
+        <numberCircle>
+          <bg>#4A7C59</bg>
+          <color>#FFF</color>
+          <size>40px</size>
+        </numberCircle>
+        <connectorLine>Dashed #E6F2EB</connectorLine>
+      </itemStyle>
+      <items>
+        <step>1. 受付・カウンセリング</step>
+        <step>2. 検査・状態説明</step>
+        <step>3. 施術</step>
+        <step>4. 今後の計画</step>
+      </items>
+    </component>
+
+    <card type="staff-profile">
+      <layout>Image Left, Text Right</layout>
+      <imageStyle>
+        <shape>Circle or Rounded Rectangle</shape>
+        <filter>Warm filter (brightness 105%, sepia 10%)</filter>
+      </imageStyle>
+      <content>
+        <name>院長名</name>
+        <qualification>柔道整復師（国家資格）</qualification>
+        <message>「痛みのない生活」を取り戻すお手伝いをします。</message>
+      </content>
+    </card>
+
+    <navigation type="sticky-footer">
+      <display>mobile-only (max-width: 768px)</display>
+      <style>
+        <position>fixed</position>
+        <bottom>0</bottom>
+        <zIndex>100</zIndex>
+        <boxShadow>0 -2px 10px rgba(0,0,0,0.05)</boxShadow>
+      </style>
+      <buttons>
+        <button label="電話予約" type="tel" color="#4A7C59" bg="#FFFFFF" border="top"/>
+        <button label="WEB予約" type="reserve" color="#FFFFFF" bg="#D48646"/>
+      </buttons>
+    </navigation>
+  </components>
+
+  <guidelines>
+    <layoutRules>
+      <rule id="trust-first">
+        <description>
+          FVには「清潔な院内写真」と「実績（創業年数・資格）」を配置。
+          患者の「怖い・怪しい」という不安を最初の3秒で払拭する。
+        </description>
+      </rule>
+      <rule id="symptom-oriented">
+        <description>
+          「骨盤矯正」などの施術名だけでなく、「産後の腰痛」「デスクワークの肩こり」など
+          患者の悩み（症状）を起点とした導線を設計する。
+        </description>
+      </rule>
+    </layoutRules>
+
+    <visualRules>
+      <rule id="photography">
+        <description>
+          写真は原則として「実際のスタッフと院内」を使用する（フリー素材は避ける）。
+          照明は暖色系（3500K〜4000K）を意識し、青白い「病院感」を消す。
+          施術シーンは「手が触れている箇所」にフォーカスし、丁寧さを伝える。
+        </description>
+      </rule>
+      <rule id="iconography">
+        <description>
+          角の丸い（Rounded）ラインアイコンを使用。
+          太さは2px程度で、色はprimary(#4A7C59)またはaccent(#8C705F)を使用する。
+        </description>
+      </rule>
+    </visualRules>
+
+    <accessibilityRules>
+      <rule id="senior-friendly">
+        <description>
+          高齢者ユーザーを考慮し、文字サイズはブラウザ標準（16px）を下回らないようにする。
+          重要なボタンは「48px以上」の高さを確保し、タップミスを防ぐ。
+          電話番号リンクはタップ可能であることが明確にわかるデザインにする。
+        </description>
+      </rule>
+    </accessibilityRules>
+  </guidelines>
+
+</designSystem>

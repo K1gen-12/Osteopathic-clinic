@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project_blueprint>
+  <meta>
+    <project_name>clinic-web</project_name>
+    <description>Local Orthopedic Clinic Web Site (Demo)</description>
+    <created_at>2026-01-08</created_at>
+    <source_docs>
+      <doc>docs/基本設計書.md</doc>
+      <doc>docs/design-system.xml</doc>
+    </source_docs>
+  </meta>
+
+  <tech_stack>
+    <framework>Next.js (App Router)</framework>
+    <language>TypeScript</language>
+    <styling>Tailwind CSS</styling>
+    <deployment target="Cloudflare Pages">
+      <config file="wrangler.json">
+        <compatibility_flags>nodejs_compat</compatibility_flags>
+        <compatibility_date>2024-09-23</compatibility_date>
+        <pages_build_output_dir>.vercel/output/static</pages_build_output_dir>
+      </config>
+      <build_command>npx @cloudflare/next-on-pages</build_command>
+    </deployment>
+  </tech_stack>
+
+  <design_concepts>
+    <concept name="Healing &amp; Trust">Fusion of gentleness and medical reliability.</concept>
+    <concept name="Rounded Design">Eliminate sharp corners to provide a sense of security.</concept>
+    <target_audience>Patients seeking fundamental improvement (Women, Post-natal, Elderly)</target_audience>
+    <typography>
+      <base>Zen Kaku Gothic New, Yu Gothic, sans-serif</base>
+      <accent>Shippori Mincho, Yu Mincho, serif</accent>
+    </typography>
+  </design_concepts>
+
+  <directory_structure>
+    <root>src</root>
+    <structure>
+      <dir name="app">
+        <file name="layout.tsx">Header, Footer, GA tags</file>
+        <file name="page.tsx">LP structure (Home)</file>
+        <dir name="about"><file name="page.tsx">About Clinic</file></dir>
+        <dir name="menu"><file name="page.tsx">Menu &amp; Price</file></dir>
+        <dir name="news">
+          <file name="page.tsx">List</file>
+          <dir name="[slug]"><file name="page.tsx">Detail</file></dir>
+        </dir>
+        <dir name="contact"><file name="page.tsx">Contact &amp; Access</file></dir>
+      </dir>
+      <dir name="components">
+        <dir name="ui">Button.tsx, SectionTitle.tsx, Card.tsx, Badge.tsx</dir>
+        <dir name="layout">Header.tsx, Footer.tsx, StickyCta.tsx</dir>
+        <dir name="features">
+          <dir name="home">Hero.tsx, Problem.tsx, Features.tsx, MenuDigest.tsx, Voice.tsx, Flow.tsx</dir>
+          <dir name="menu">PriceList.tsx</dir>
+          <dir name="news">NewsList.tsx</dir>
+        </dir>
+      </dir>
+      <dir name="lib">
+        <file name="data.ts">Static data for demo (News, Menu, etc)</file>
+        <file name="utils.ts">Utility functions (cn, etc)</file>
+      </dir>
+      <dir name="styles">globals.css</dir>
+    </structure>
+  </directory_structure>
+
+  <data_model type="static">
+    <description>Managed as static JSON/Object arrays in src/lib/data.ts for demo purposes.</description>
+    <entity name="Post">
+      <field name="id" type="string"/>
+      <field name="title" type="string"/>
+      <field name="content" type="html/markdown"/>
+      <field name="category" type="enum">news, column</field>
+      <field name="thumbnail_url" type="string"/>
+      <field name="published_at" type="string"/>
+    </entity>
+    <entity name="MenuCategory">
+      <field name="id" type="string"/>
+      <field name="name" type="string"/>
+      <field name="items" type="MenuItem[]"/>
+    </entity>
+  </data_model>
+
+  <page_spec>
+    <page path="/" name="Home">
+      <sections>
+        <section name="Hero">fv-trust-image, catch-copy, call-button</section>
+        <section name="NewsTicker">latest-news-1line</section>
+        <section name="Problem">symptom-list</section>
+        <section name="Features">3-reasons</section>
+        <section name="Flow">treatment-flow</section>
+        <section name="Menu">menu-digest, price-examples</section>
+        <section name="Greeting">director-message</section>
+        <section name="Access">map, address, hours</section>
+        <section name="CTA">phone-number, web-reserve-link</section>
+      </sections>
+      <mobile_fixed>Sticky Footer (Phone/Web Reserve)</mobile_fixed>
+    </page>
+  </page_spec>
+
+  <rules>
+    <rule type="coding">
+      <item>Use TypeScript for type safety.</item>
+      <item>Use Tailwind CSS for styling.</item>
+      <item>Component naming: PascalCase.</item>
+      <item>No direct hardcoding of secrets (use env).</item>
+    </rule>
+    <rule type="ui">
+      <item>Button height >= 48px for accessibility.</item>
+      <item>Use "Healing Green" (#4A7C59) as primary color.</item>
+      <item>Phone numbers must be clickable (tel: scheme).</item>
+    </rule>
+  </rules>
+</project_blueprint>
